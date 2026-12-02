@@ -263,6 +263,10 @@ footer {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
+@media (max-width: 760px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 640px) {
   body { font-size: 14.5px; }
   .hero { padding-top: 56px; padding-bottom: 44px; }
