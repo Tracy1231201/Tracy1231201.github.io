@@ -10,7 +10,7 @@
 <meta property="og:description" content="8 个已上线产品的界面与说明">
 <meta property="og:type" content="profile">
 <link rel="preload" as="image" href="assets/img/platform/s1.webp">
-<link rel="stylesheet" href="assets/style.css?v=20261202f">
+<link rel="stylesheet" href="assets/style.css?v=20261202g">
 </head>
 <body>
 
@@ -53,8 +53,8 @@
     <div class="grid">
 
       <article class="card">
-        <div class="figure" data-slug="platform" data-count="9">
-          <img src="assets/img/platform/s1.webp" width="900" height="503" alt="AIoT 智慧声环境管理平台 · 界面 1" fetchpriority="high" decoding="async">
+        <div class="figure" data-slug="platform" data-count="9" data-start="2">
+          <img src="assets/img/platform/s3.webp" width="900" height="503" alt="AIoT 智慧声环境管理平台 · 界面 3" fetchpriority="high" decoding="async">
           <span class="badge">0 → 1 与标准化</span>
           <button class="nav prev" type="button" aria-label="AIoT 平台 上一张">‹</button>
           <button class="nav next" type="button" aria-label="AIoT 平台 下一张">›</button>
@@ -231,6 +231,10 @@
   Array.prototype.forEach.call(document.querySelectorAll('.figure'), function (fig) {
     var slug = fig.getAttribute('data-slug');
     var total = parseInt(fig.getAttribute('data-count'), 10) || 1;
+    var start = parseInt(fig.getAttribute('data-start'), 10) || 0;
+    var order = [];
+    for (var k = 0; k < total; k++) order.push((start + k) % total);
+
     var img = fig.querySelector('img');
     var counter = fig.querySelector('.counter');
     var card = fig.parentNode;
@@ -241,8 +245,9 @@
 
     function render(next) {
       idx = (next + total) % total;
-      img.src = makeUrl(slug, idx);
-      img.alt = title + ' · 界面 ' + (idx + 1);
+      var real = order[idx];
+      img.src = makeUrl(slug, real);
+      img.alt = title + ' · 界面 ' + (real + 1);
       counter.textContent = (idx + 1) + ' / ' + total;
     }
 
@@ -274,7 +279,7 @@
       if (warmed) return;
       warmed = true;
       var pre = new Image();
-      pre.src = makeUrl(slug, 1 % total);
+      pre.src = makeUrl(slug, order[1 % total]);
     }, { once: true });
   });
 })();
