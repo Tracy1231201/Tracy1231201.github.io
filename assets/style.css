@@ -147,7 +147,7 @@ h1 {
   overflow: hidden;
   min-height: 3.24em;
 }
-.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; min-height: 22px; }
 .tag { font-size: 11.5px; color: var(--muted); background: var(--chip); border-radius: 5px; padding: 2px 7px; }
 
 /* 履历 */
@@ -188,7 +188,7 @@ footer {
   .nav { opacity: 1; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .wrap { padding-left: 20px; padding-right: 20px; }
   .hero { padding-top: 46px; }
   .grid { grid-template-columns: 1fr; gap: 28px; }
