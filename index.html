@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>部署连通性验证 · 黄辉儿作品集</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #17181a;
+    --muted: #6b6f76;
+    --line: #e6e8eb;
+    --card: #f7f8fa;
+    --ok: #1a7f4b;
+    --ok-bg: #eaf6ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131416;
+      --fg: #eceef1;
+      --muted: #9aa0a8;
+      --line: #2a2d31;
+      --card: #1b1d20;
+      --ok: #59c98d;
+      --ok-bg: #17281f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    padding: 48px 20px;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: currentColor;
+  }
+  h1 {
+    margin: 20px 0 8px;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .lead { margin: 0 0 32px; color: var(--muted); font-size: 15px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .row:first-child { padding-top: 0; }
+  .k { color: var(--muted); flex: none; }
+  .v {
+    text-align: right;
+    word-break: break-all;
+    font-variant-numeric: tabular-nums;
+  }
+  .note {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--muted);
+    padding-left: 14px;
+    border-left: 2px solid var(--line);
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge"><span class="dot"></span> 部署成功 · 外网可访问</span>
+  <h1>GitHub Pages 连通性验证</h1>
+  <p class="lead">这一页用于确认「Git 托管 → 公网访问」这条链路能跑通。页面能打开、时间在走，就说明后续作品集可以按同样方式发布。</p>
+
+  <div class="card">
+    <div class="row"><span class="k">页面地址</span><span class="v" id="url">—</span></div>
+    <div class="row"><span class="k">当前时间</span><span class="v" id="clock">—</span></div>
+    <div class="row"><span class="k">渲染耗时</span><span class="v" id="perf">—</span></div>
+    <div class="row"><span class="k">屏幕宽度</span><span class="v" id="screen">—</span></div>
+    <div class="row"><span class="k">访问设备</span><span class="v" id="ua">—</span></div>
+  </div>
+
+  <div class="note">
+    验证方法：用手机断开 Wi-Fi 用流量打开本页，时间仍在走动即代表公网可达。<br>
+    正式作品集将采用 <code>index.html</code> + <code>projects/</code> + <code>pdf/</code> 的静态目录结构，无需构建步骤。
+  </div>
+</div>
+
+<script>
+  var clock = document.getElementById('clock');
+  var url = document.getElementById('url');
+  var perf = document.getElementById('perf');
+  var screenEl = document.getElementById('screen');
+  var ua = document.getElementById('ua');
+
+  url.textContent = location.host + location.pathname;
+  screenEl.textContent = window.innerWidth + ' px';
+
+  var nav = navigator.userAgent;
+  var os = /iPhone|iPad/.test(nav) ? 'iOS' : /Android/.test(nav) ? 'Android'
+    : /Mac OS X/.test(nav) ? 'macOS' : /Windows/.test(nav) ? 'Windows' : '其他';
+  ua.textContent = os;
+
+  var t0 = performance.timing ? performance.timing.navigationStart : 0;
+  if (t0) {
+    var ms = Math.round(performance.timing.loadEventEnd - t0);
+    perf.textContent = ms > 0 ? ms + ' ms' : '—';
+  }
+
+  function tick() {
+    var d = new Date();
+    clock.textContent = d.toLocaleString('zh-CN', { hour12: false });
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
