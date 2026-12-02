@@ -67,7 +67,7 @@ a:focus-visible, button:focus-visible {
 .topnav a:hover { color: var(--accent); }
 
 /* 首屏 */
-.hero { padding: 84px 0 56px; }
+.hero { padding-top: 84px; padding-bottom: 56px; }
 .eyebrow {
   font-size: 12.5px;
   color: var(--muted);
@@ -117,7 +117,7 @@ h1 {
 .btn-solid:hover { background: transparent; color: var(--accent); }
 
 /* 区块 */
-.sec { padding: 58px 0; border-top: 1px solid var(--line); }
+.sec { padding-top: 58px; padding-bottom: 58px; border-top: 1px solid var(--line); }
 .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 28px; }
 .sec-num {
   font-size: 12px;
@@ -245,7 +245,8 @@ h2 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
 
 footer {
   border-top: 1px solid var(--line);
-  padding: 24px 0 40px;
+  padding-top: 24px;
+  padding-bottom: 40px;
   font-size: 12.5px;
   color: var(--muted);
   display: flex;
@@ -264,8 +265,8 @@ footer {
 
 @media (max-width: 640px) {
   body { font-size: 14.5px; }
-  .hero { padding: 56px 0 44px; }
-  .sec { padding: 44px 0; }
+  .hero { padding-top: 56px; padding-bottom: 44px; }
+  .sec { padding-top: 44px; padding-bottom: 44px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .more { grid-template-columns: 1fr; }
   .topnav { display: none; }
@@ -276,7 +277,7 @@ footer {
 @media print {
   :root { --bg: #fff; --surface: #fff; --ink: #000; --ink-soft: #222; --muted: #555; --line: #ccc; }
   .topbar, .hero-actions, .contact-actions, footer { display: none; }
-  .sec { padding: 18pt 0; page-break-inside: avoid; }
+  .sec { padding-top: 18pt; padding-bottom: 18pt; page-break-inside: avoid; }
   .reveal { opacity: 1; transform: none; }
   body { font-size: 10.5pt; }
 }
