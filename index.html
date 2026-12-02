@@ -4,149 +4,260 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>部署连通性验证 · 黄辉儿作品集</title>
-<style>
-  :root {
-    --bg: #ffffff;
-    --fg: #17181a;
-    --muted: #6b6f76;
-    --line: #e6e8eb;
-    --card: #f7f8fa;
-    --ok: #1a7f4b;
-    --ok-bg: #eaf6ef;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #131416;
-      --fg: #eceef1;
-      --muted: #9aa0a8;
-      --line: #2a2d31;
-      --card: #1b1d20;
-      --ok: #59c98d;
-      --ok-bg: #17281f;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100dvh;
-    padding: 48px 20px;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: var(--ok-bg);
-    color: var(--ok);
-    font-size: 13px;
-    font-weight: 500;
-  }
-  .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: currentColor;
-  }
-  h1 {
-    margin: 20px 0 8px;
-    font-size: 30px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  .lead { margin: 0 0 32px; color: var(--muted); font-size: 15px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px 22px;
-    margin-bottom: 14px;
-  }
-  .row {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 9px 0;
-    font-size: 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  .row:last-child { border-bottom: 0; padding-bottom: 0; }
-  .row:first-child { padding-top: 0; }
-  .k { color: var(--muted); flex: none; }
-  .v {
-    text-align: right;
-    word-break: break-all;
-    font-variant-numeric: tabular-nums;
-  }
-  .note {
-    margin-top: 28px;
-    font-size: 13px;
-    color: var(--muted);
-    padding-left: 14px;
-    border-left: 2px solid var(--line);
-  }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12.5px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 1px 5px;
-  }
-</style>
+<title>黄辉儿 · 产品经理｜售后与客服系统、AI 落地</title>
+<meta name="description" content="黄辉儿，5 年 B 端产品经验。售后工单、客服系统、AIoT 平台的 0 到 1 与标准化，RAG 与 Agent 落地。">
+<meta property="og:title" content="黄辉儿 · 产品经理">
+<meta property="og:description" content="售后与客服系统、AIoT 平台、RAG 知识库的产品实践">
+<meta property="og:type" content="profile">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="wrap">
-  <span class="badge"><span class="dot"></span> 部署成功 · 外网可访问</span>
-  <h1>GitHub Pages 连通性验证</h1>
-  <p class="lead">这一页用于确认「Git 托管 → 公网访问」这条链路能跑通。页面能打开、时间在走，就说明后续作品集可以按同样方式发布。</p>
 
-  <div class="card">
-    <div class="row"><span class="k">页面地址</span><span class="v" id="url">—</span></div>
-    <div class="row"><span class="k">当前时间</span><span class="v" id="clock">—</span></div>
-    <div class="row"><span class="k">渲染耗时</span><span class="v" id="perf">—</span></div>
-    <div class="row"><span class="k">屏幕宽度</span><span class="v" id="screen">—</span></div>
-    <div class="row"><span class="k">访问设备</span><span class="v" id="ua">—</span></div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">黄辉儿</a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#cases">案例</a>
+      <a href="#experience">经历</a>
+      <a href="#more">其他项目</a>
+      <a href="#contact">联系</a>
+    </nav>
   </div>
+</header>
 
-  <div class="note">
-    验证方法：用手机断开 Wi-Fi 用流量打开本页，时间仍在走动即代表公网可达。<br>
-    正式作品集将采用 <code>index.html</code> + <code>projects/</code> + <code>pdf/</code> 的静态目录结构，无需构建步骤。
-  </div>
-</div>
+<main id="top">
+
+  <section class="wrap hero">
+    <p class="eyebrow">产品经理 · B 端 / 售后服务数字化</p>
+    <h1>黄辉儿</h1>
+    <p class="lede">
+      5 年 B 端产品经验，做过售后工单、电商履约与 AIoT 监测平台。习惯从 0 到 1 把混乱的线下流程搬成系统，
+      再用数据把它的效率逼出来。
+    </p>
+    <div class="meta">
+      <span>珠海 · 广州</span>
+      <i aria-hidden="true">/</i>
+      <span>现职 珠海元架构 · 产品经理</span>
+      <i aria-hidden="true">/</i>
+      <span>求职方向：售后 / 服务体验产品</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#cases">看三个案例</a>
+      <a class="btn" href="pdf/huanghuier-resume.pdf" download>下载简历 PDF</a>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="metrics">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>关键数据</h2>
+    </div>
+    <div class="stats reveal">
+      <div class="stat">
+        <b>2.2 亿</b>
+        <span>2024 年累计合同额，支撑省平台 15 个 / 市平台 30 个</span>
+      </div>
+      <div class="stat">
+        <b>5,000+</b>
+        <span>客服工单承载量，坐席响应时间缩短 30%</span>
+      </div>
+      <div class="stat">
+        <b>42.86%</b>
+        <span>服务商需求处理量 280 → 400 个 / 人月</span>
+      </div>
+      <div class="stat">
+        <b>30%+</b>
+        <span>售后与 SAP 业务流程效率提升</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="strengths">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>我在做什么</h2>
+    </div>
+    <div class="items">
+      <div class="item">
+        <div>
+          <h3>售后与客服的完整链路</h3>
+          <p>从多渠道接入、NLP 意图分流、智能派单，到 SLA 监控与 BI 看板，四个环节都亲手设计并上线过，不是只做其中一段。</p>
+        </div>
+      </div>
+      <div class="item">
+        <div>
+          <h3>AI 落到业务里，而不是停在演示</h3>
+          <p>企业级 RAG 知识库（知识治理 → Milvus 检索 → DeepSeek 生成 → 引用溯源，配评测集回归）、Agent 编排、AI 声源识别，都做到有指标可衡量。</p>
+        </div>
+      </div>
+      <div class="item">
+        <div>
+          <h3>把定制抽象成可复制的标准化能力</h3>
+          <p>噪声业务从逐个项目定制，抽象为标准 SaaS，支撑 15 个省平台、30 个市平台的快速配置上线。</p>
+        </div>
+      </div>
+      <div class="item">
+        <div>
+          <h3>啃得动复杂系统集成</h3>
+          <p>ERP 与 SAP（MM / FI）凭证自动化、主数据映射、政务平台与数据中台 API 对接，能跟研发、财务、供应链把边界谈清楚。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="experience">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>工作经历</h2>
+    </div>
+    <div class="exp">
+      <div class="exp-row now">
+        <div class="exp-top">
+          <span class="exp-co">珠海元架构软件技术</span>
+          <span class="exp-role">产品经理</span>
+          <span class="exp-time">2026.04 — 至今</span>
+        </div>
+        <p>主导澳门政府及政企客户的软件定制项目，负责业务蓝图、PRD 与原型，牵头与政务平台、数据中台的 API 对接。</p>
+      </div>
+      <div class="exp-row">
+        <div class="exp-top">
+          <span class="exp-co">珠海高凌信息科技</span>
+          <span class="exp-role">产品经理</span>
+          <span class="exp-time">2022.05 — 2026.01</span>
+        </div>
+        <p>负责 AIoT 声环境 SaaS 平台路线图，独立从 0 到 1 落地企业级 RAG 知识库与 BI 报表 Agent 两款 AI 应用；参与政府环保投标，2024 年累计合同额 2.2 亿元。</p>
+      </div>
+      <div class="exp-row">
+        <div class="exp-top">
+          <span class="exp-co">珠海纳思达股份</span>
+          <span class="exp-role">产品经理</span>
+          <span class="exp-time">2021.06 — 2022.05</span>
+        </div>
+        <p>主导 B2B2C 电商平台与全渠道客服工单系统，覆盖商品、订单、库存、售后的 O2C 全链路；平台 2021 年销售额 2.6 亿元，RPA 上架流程提效 5 人 / 天。</p>
+      </div>
+      <div class="exp-row">
+        <div class="exp-top">
+          <span class="exp-co">珠海银隆新能源</span>
+          <span class="exp-role">需求分析工程师</span>
+          <span class="exp-time">2018.06 — 2021.06</span>
+        </div>
+        <p>参与售后管理系统 0 到 1 的功能规划与流程设计，打通线上整改审批、车辆轨迹与满意度反馈；主导 ERP 与 SAP MM 模块落地，业务处理效率提升 30% 以上。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="cases">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>三个案例</h2>
+    </div>
+    <div class="cases">
+      <article class="case reveal">
+        <div class="case-top">
+          <span class="case-idx">01</span>
+          <h3>AIoT 智慧声环境管理 SaaS 平台</h3>
+        </div>
+        <p class="case-sum">把逐个项目定制的噪声监测，重做成标准化 SaaS：实时监测、预警处置、RAG 知识库与 AI 声源识别一体，支撑省平台 15 个、市平台 30 个。</p>
+        <div class="case-foot">
+          <span class="tag">0 → 1 与标准化</span>
+          <span class="tag">2.2 亿合同额</span>
+          <span class="tag">高凌信息</span>
+          <span class="chip">详情整理中</span>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-top">
+          <span class="case-idx">02</span>
+          <h3>全渠道客服工单系统 + 售后结算中台</h3>
+        </div>
+        <p class="case-sum">把微信群里的售后沟通搬进系统：渠道归一、工单闭环、SLA 计时、结算线上化；承载 5,000+ 工单、20,000+ 条消息，坐席响应时间缩短 30%。</p>
+        <div class="case-foot">
+          <span class="tag">工单闭环</span>
+          <span class="tag">SLA 体系</span>
+          <span class="tag">纳思达</span>
+          <span class="chip">详情整理中</span>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-top">
+          <span class="case-idx">03</span>
+          <h3>企业级 RAG 知识库 + Agent 编排</h3>
+        </div>
+        <p class="case-sum">从知识治理、Milvus 检索到 DeepSeek 生成的完整链路，用引用溯源与评测集回归压住幻觉；Agent 串联识别、建单、派发，人工只复核异常。</p>
+        <div class="case-foot">
+          <span class="tag">RAG</span>
+          <span class="tag">评测回归</span>
+          <span class="tag">Agent</span>
+          <span class="chip">详情整理中</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="more">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>其他项目</h2>
+    </div>
+    <div class="more">
+      <div>
+        <b>珠海「天地车人」移动源监控</b>
+        <span>整合 6 套离散系统，7 张主题图与 300 台 OBD 远程监控</span>
+      </div>
+      <div>
+        <b>G / B 端运维 APP</b>
+        <span>报修入口、工单进度实时查询、满意度评价全流程闭环</span>
+      </div>
+      <div>
+        <b>心愿记录器小程序</b>
+        <span>用 AI 辅助编程独立完成并上线，验证从想法到发布的完整链路</span>
+      </div>
+      <div>
+        <b>ERP / SAP 业财一体化</b>
+        <span>凭证自动化、主数据映射、发票全生命周期与对账</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec contact" id="contact">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2>联系我</h2>
+    </div>
+    <p class="lede" style="margin-top:0">如果这些项目和你在做的事有关，欢迎直接邮件找我，附上岗位说明我会更快回复。</p>
+    <a class="mail" href="mailto:334954578@qq.com">334954578@qq.com</a>
+    <div class="contact-actions">
+      <a class="btn btn-solid" href="mailto:334954578@qq.com?subject=%E6%9D%A5%E8%87%AA%E4%BD%9C%E5%93%81%E9%9B%86%E7%9A%84%E8%81%94%E7%B3%BB">发送邮件</a>
+      <a class="btn" href="pdf/huanghuier-resume.pdf" download>下载简历 PDF</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© <span id="year">2026</span> 黄辉儿 · 个人作品集</span>
+  <span>内容仅用于求职沟通 · 最后更新 2026.12</span>
+</footer>
 
 <script>
-  var clock = document.getElementById('clock');
-  var url = document.getElementById('url');
-  var perf = document.getElementById('perf');
-  var screenEl = document.getElementById('screen');
-  var ua = document.getElementById('ua');
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  url.textContent = location.host + location.pathname;
-  screenEl.textContent = window.innerWidth + ' px';
-
-  var nav = navigator.userAgent;
-  var os = /iPhone|iPad/.test(nav) ? 'iOS' : /Android/.test(nav) ? 'Android'
-    : /Mac OS X/.test(nav) ? 'macOS' : /Windows/.test(nav) ? 'Windows' : '其他';
-  ua.textContent = os;
-
-  var t0 = performance.timing ? performance.timing.navigationStart : 0;
-  if (t0) {
-    var ms = Math.round(performance.timing.loadEventEnd - t0);
-    perf.textContent = ms > 0 ? ms + ' ms' : '—';
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
   }
-
-  function tick() {
-    var d = new Date();
-    clock.textContent = d.toLocaleString('zh-CN', { hour12: false });
-  }
-  tick();
-  setInterval(tick, 1000);
 </script>
 </body>
 </html>
