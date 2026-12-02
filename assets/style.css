@@ -205,12 +205,13 @@ footer {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 42px; height: 42px; border-radius: 50%;
   display: grid; place-items: center;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff; cursor: pointer;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff; cursor: pointer; font-size: 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
   transition: background 0.15s;
 }
-.lb-btn:hover { background: rgba(255, 255, 255, 0.24); }
+.lb-btn:hover { background: rgba(0, 0, 0, 0.78); }
 .lb-btn.prev { left: -58px; }
 .lb-btn.next { right: -58px; }
 .lb-close {
