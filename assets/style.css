@@ -101,7 +101,7 @@ h1 {
 
 /* 手机截图：4:5 画框 + 完整显示 */
 .figure.is-phone { aspect-ratio: 4 / 5; background: #f4f3f0; }
-.figure.is-phone img { object-fit: contain; object-position: center; }
+.figure.is-phone img { object-fit: contain; object-position: center; padding: 12px; }
 .figure.is-phone:hover img { transform: scale(1.015); }
 
 .badge {
