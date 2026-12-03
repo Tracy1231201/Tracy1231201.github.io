@@ -11,7 +11,7 @@
 <meta property="og:type" content="profile">
 <link rel="preload" as="image" href="assets/img/platform/s3.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/vehicle/s1.webp">
-<link rel="stylesheet" href="assets/style.css?v=20261203f">
+<link rel="stylesheet" href="assets/style.css?v=20261203g">
 <noscript><style>.lazyimg{opacity:1!important}</style></noscript>
 </head>
 <body>
@@ -180,7 +180,7 @@
       </article>
       <article class="card">
         <div class="figure" data-slug="erp" data-count="1" data-start="0">
-          <img class="lazyimg" src="assets/img/erp/s1.webp" srcset="assets/img/erp/m1.webp 480w, assets/img/erp/s1.webp 900w" sizes="(max-width: 900px) 92vw, 46vw" width="900" height="600" alt="ERP 经营看板：财务指标卡片、资产结构占比、营业收入构成与现金流趋势" loading="lazy" decoding="async">
+          <img class="lazyimg" src="assets/img/erp/s1.webp?v=2" srcset="assets/img/erp/m1.webp?v=2 480w, assets/img/erp/s1.webp?v=2 900w" sizes="(max-width: 900px) 92vw, 46vw" width="900" height="600" alt="ERP 经营看板：财务指标卡片、资产结构占比、营业收入构成与现金流趋势" loading="lazy" decoding="async">
           <span class="badge">业财一体化</span>
           <button class="nav prev" type="button" aria-label="ERP 与业财一体化 上一张">‹</button>
           <button class="nav next" type="button" aria-label="ERP 与业财一体化 下一张">›</button>
@@ -250,11 +250,12 @@
   var cur = { slug: null, total: 0, i: 0, order: [] };
   var lastFocus = null;
 
-  function cardSrc(slug, n) { return PATH + slug + '/s' + n + '.webp'; }
+  var V = '?v=2';
+  function cardSrc(slug, n) { return PATH + slug + '/s' + n + '.webp' + V; }
   function cardSrcset(slug, n) {
-    return PATH + slug + '/m' + n + '.webp 480w, ' + PATH + slug + '/s' + n + '.webp 900w';
+    return PATH + slug + '/m' + n + '.webp' + V + ' 480w, ' + PATH + slug + '/s' + n + '.webp' + V + ' 900w';
   }
-  function fullSrc(slug, n) { return PATH + slug + '/p' + n + '.webp'; }
+  function fullSrc(slug, n) { return PATH + slug + '/p' + n + '.webp' + V; }
 
   function reveal(img) {
     if (img.complete && img.naturalWidth) { img.classList.add('loaded'); return; }
