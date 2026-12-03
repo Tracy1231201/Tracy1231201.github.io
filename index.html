@@ -11,7 +11,7 @@
 <meta property="og:type" content="profile">
 <link rel="preload" as="image" href="assets/img/platform/s3.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/vehicle/s1.webp">
-<link rel="stylesheet" href="assets/style.css?v=20261203e">
+<link rel="stylesheet" href="assets/style.css?v=20261203f">
 <noscript><style>.lazyimg{opacity:1!important}</style></noscript>
 </head>
 <body>
@@ -298,6 +298,11 @@
 
   function lbStep(d) { cur.i = (cur.i + d + cur.total) % cur.total; paint(); }
 
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function () { lbStep(-1); });
+  document.getElementById('lbNext').addEventListener('click', function () { lbStep(1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+
   document.querySelectorAll('.figure').forEach(function (fig) {
     var slug = fig.getAttribute('data-slug');
     var total = parseInt(fig.getAttribute('data-count'), 10) || 1;
@@ -307,9 +312,7 @@
 
     var img = fig.querySelector('img');
     var counter = fig.querySelector('.counter');
-    if (total <= 1) {
-      fig.querySelectorAll('.nav, .counter').forEach(function (el) { el.remove(); });
-    }
+    if (total <= 1) { fig.classList.add('is-single'); }
     var idx = 0, moved = false, startX = null;
 
     function render(next) {
@@ -321,10 +324,12 @@
       counter.textContent = (idx + 1) + ' / ' + total;
     }
 
-    fig.querySelector('.prev').addEventListener('click', function (e) {
+    var prevBtn = fig.querySelector('.prev');
+    var nextBtn = fig.querySelector('.next');
+    if (prevBtn) prevBtn.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation(); render(idx - 1); moved = true;
     });
-    fig.querySelector('.next').addEventListener('click', function (e) {
+    if (nextBtn) nextBtn.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation(); render(idx + 1); moved = true;
     });
 
@@ -349,10 +354,6 @@
     }, { once: true });
   });
 
-  document.getElementById('lbClose').addEventListener('click', closeLb);
-  document.getElementById('lbPrev').addEventListener('click', function () { lbStep(-1); });
-  document.getElementById('lbNext').addEventListener('click', function () { lbStep(1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
 
   document.addEventListener('keydown', function (e) {
     if (!lb.classList.contains('is-open')) return;
