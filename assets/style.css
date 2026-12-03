@@ -95,10 +95,8 @@ h1 {
   width: 100%; height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.lazyimg { opacity: 0; }
-.lazyimg.loaded { opacity: 1; }
 .figure:hover img { transform: scale(1.02); }
 
 /* 手机截图：4:5 画框 + 完整显示 */
