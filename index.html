@@ -11,7 +11,7 @@
 <meta property="og:type" content="profile">
 <link rel="preload" as="image" href="assets/img/platform/s3.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/vehicle/s1.webp">
-<link rel="stylesheet" href="assets/style.css?v=20261203d">
+<link rel="stylesheet" href="assets/style.css?v=20261203e">
 <noscript><style>.lazyimg{opacity:1!important}</style></noscript>
 </head>
 <body>
@@ -156,7 +156,7 @@
           <span class="badge">模型与评测</span>
           <button class="nav prev" type="button" aria-label="AI 模型训练与评测 上一张">‹</button>
           <button class="nav next" type="button" aria-label="AI 模型训练与评测 下一张">›</button>
-          <span class="counter">1 / 2</span>
+          <span class="counter">1 / 1</span>
         </div>
         <div class="card-body">
           <h3>AI 模型训练与评测</h3>
@@ -180,11 +180,11 @@
       </article>
       <article class="card">
         <div class="figure" data-slug="erp" data-count="2" data-start="0">
-          <img class="lazyimg" src="assets/img/erp/s1.webp" srcset="assets/img/erp/m1.webp 480w, assets/img/erp/s1.webp 900w" sizes="(max-width: 900px) 92vw, 46vw" width="900" height="600" alt="ERP 模块全景图，展示财务云、供应链云与制造云的模块构成" loading="lazy" decoding="async">
+          <img class="lazyimg" src="assets/img/erp/s1.webp" srcset="assets/img/erp/m1.webp 480w, assets/img/erp/s1.webp 900w" sizes="(max-width: 900px) 92vw, 46vw" width="900" height="600" alt="ERP 经营看板：财务指标卡片、资产结构占比、营业收入构成与现金流趋势" loading="lazy" decoding="async">
           <span class="badge">业财一体化</span>
           <button class="nav prev" type="button" aria-label="ERP 与业财一体化 上一张">‹</button>
           <button class="nav next" type="button" aria-label="ERP 与业财一体化 下一张">›</button>
-          <span class="counter">1 / 2</span>
+          <span class="counter">1 / 1</span>
         </div>
         <div class="card-body">
           <h3>ERP 与业财一体化</h3>
@@ -239,7 +239,7 @@
     "sound": "YAMNet 声源识别准确率 ≥85%，以置信度阈值、多帧确认和人工复核池控制误报。",
     "model": "从数据标注、训练到 badcase 回流，把「模型好不好」变成一套可复用的评测口径。",
     "arch": "数据底座、服务分层与接口规范，把需求拆到能交给研发落地的那一层。",
-    "erp": "第 1 张为金蝶云星空公开的模块全景（示意），第 2 张为开源 ERPNext 演示环境的库存界面。对应我在银隆做的 SAP MM / FI 与业财一体化：物料主数据 → 库存 → 成本 → 凭证 → 对账。"
+    "erp": "经营看板：流动比率、存货周转率、资产负债率等财务指标，与资产结构、收入构成、现金流趋势放在同一屏。对应我在银隆做的 SAP MM / FI 与业财一体化：物料主数据 → 库存 → 成本 → 凭证 → 对账。"
   };
 
   var lb = document.getElementById('lb');
@@ -274,6 +274,7 @@
     lbTitle.textContent = fig.parentNode.querySelector('h3').textContent;
     lbDesc.textContent = DESC[slug] || '';
     lastFocus = document.activeElement;
+    lb.classList.toggle('single', total <= 1);
     lb.hidden = false;
     lb.classList.add('is-open');
     document.body.style.overflow = 'hidden';
@@ -306,6 +307,9 @@
 
     var img = fig.querySelector('img');
     var counter = fig.querySelector('.counter');
+    if (total <= 1) {
+      fig.querySelectorAll('.nav, .counter').forEach(function (el) { el.remove(); });
+    }
     var idx = 0, moved = false, startX = null;
 
     function render(next) {

@@ -223,6 +223,7 @@ footer {
 .lb-btn:hover { background: rgba(0, 0, 0, 0.78); }
 .lb-btn.prev { left: -58px; }
 .lb-btn.next { right: -58px; }
+.lb.single .lb-btn { display: none; }
 .lb-close {
   position: absolute; right: 0; top: -44px;
   background: none; border: 0; color: rgba(255, 255, 255, 0.8);
