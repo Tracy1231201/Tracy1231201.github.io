@@ -346,6 +346,11 @@
       startX = e.touches[0].clientX;
     }, { passive: true });
 
+    fig.addEventListener('pointerenter', function () {
+      var pre = new Image();
+      pre.src = fullUrl(slug, order[idx] + 1);
+    }, { once: true });
+
     fig.addEventListener('touchend', function (e) {
       if (startX === null) return;
       var dx = e.changedTouches[0].clientX - startX;
