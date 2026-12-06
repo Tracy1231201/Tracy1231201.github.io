@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品集 · 黄辉儿</title>
+<meta name="description" content="12 个产品的界面与决策记录：AIoT 平台、RAG 知识库、云商电商、AI 衣橱、AI 声源识别、ERP。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/v3.css">
+</head>
+<body data-page="portfolio">
+
+<nav class="topnav">
+  <a class="brand" href="index.html">黄辉儿<span>产品经理</span></a>
+  <div class="navlinks">
+    <a href="index.html">首页</a>
+    <a href="about.html">关于我</a>
+    <a href="portfolio.html" class="active">作品集</a>
+  </div>
+  <a class="navmail" href="mailto:334954578@qq.com" aria-label="发邮件">✉</a>
+</nav>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <h1>做过的东西 <span class="hl yellow">12 个</span></h1>
+      <p>
+        5 个案例写了完整过程——卡点、取舍、技术栈与迭代，点卡片看详情；
+        其余 7 个是界面与一句话结论。所有数字沿用项目原值，界面已脱敏。
+      </p>
+    </div>
+    <div class="searchbox">
+      <input id="searchInput" type="search" placeholder="搜索项目 / 关键词…" aria-label="搜索作品">
+    </div>
+  </section>
+
+  <div class="filters" role="group" aria-label="按类型筛选">
+    <button class="filter active" data-cat="all" type="button">全部</button>
+    <button class="filter" data-cat="ai" type="button">AI 应用</button>
+    <button class="filter" data-cat="biz" type="button">业务系统</button>
+    <button class="filter" data-cat="data" type="button">数据平台</button>
+    <button class="filter" data-cat="personal" type="button">个人项目</button>
+  </div>
+
+  <div class="grid3 grid-wrap" id="worksGrid"></div>
+  <div class="empty" id="emptyState" hidden>没有匹配的项目，换个关键词试试。</div>
+
+  <section class="more-note">
+    <div>
+      <h3>更多作品正在路上…</h3>
+      <p>新的 AI 落地案例还在推进，跑出结果会补上来。</p>
+    </div>
+    <a class="btn btn-yellow" href="mailto:334954578@qq.com?subject=%E6%83%B3%E7%9C%8B%E6%9B%B4%E5%A4%9A%E4%BD%9C%E5%93%81">聊聊 ↗</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Let's build<br>something useful.</h3>
+        <p>做过的东西比说过的话可信。</p>
+      </div>
+      <div>
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="about.html">关于我</a></li>
+          <li><a href="portfolio.html">作品集</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CONNECT</h4>
+        <div class="socials">
+          <a href="mailto:334954578@qq.com" aria-label="邮件">MAIL</a>
+          <a href="tel:13302861799" aria-label="电话">TEL</a>
+          <a class="is-todo" href="#" aria-label="待补充：微信 / 小红书">+WECHAT</a>
+          <a class="is-todo" href="#" aria-label="待补充：GitHub">+GITHUB</a>
+        </div>
+        <p>334954578@qq.com</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> 黄辉儿 · 个人作品集</span>
+      <span>内容仅用于求职沟通 · 界面已做信息脱敏</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/works.js"></script>
+<script src="assets/cases.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
