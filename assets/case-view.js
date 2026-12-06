@@ -127,7 +127,7 @@
           b.setAttribute('aria-label', '第 ' + (j + 1) + ' 张');
           var im = document.createElement('img');
           im.src = IMG + s + '/m' + order[j] + '.webp' + V;
-          im.alt = ''; im.loading = 'lazy';
+          im.alt = ''; im.loading = 'eager';
           b.appendChild(im);
           b.addEventListener('click', function () { go(j); });
           thumbWrap.appendChild(b);
